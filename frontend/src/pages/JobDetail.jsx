@@ -223,7 +223,7 @@ const JobDetail = () => {
                 <CardDescription>Submit your application in just a few clicks</CardDescription>
               </CardHeader>
               <CardContent>
-                <Dialog>
+                <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                   <DialogTrigger asChild>
                     <Button className="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white hover:from-green-700 hover:to-emerald-700">
                       Apply Now
