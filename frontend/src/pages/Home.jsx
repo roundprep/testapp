@@ -13,8 +13,44 @@ const Home = () => {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [locationFilter, setLocationFilter] = useState('');
+  const [featuredJobs, setFeaturedJobs] = useState([]);
+  const [stats, setStats] = useState({
+    activeJobs: 0,
+    totalCompanies: 0,
+    totalApplications: 0
+  });
+  const [loading, setLoading] = useState(true);
 
-  const featuredJobs = jobs.slice(0, 6);
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+      
+      // Fetch featured jobs (limit to 6)
+      const jobsResponse = await jobsApi.getJobs({ limit: 6 });
+      setFeaturedJobs(jobsResponse.jobs || []);
+      
+      // Fetch stats
+      const statsResponse = await jobsApi.getStats();
+      setStats({
+        activeJobs: statsResponse.activeJobs,
+        totalCompanies: statsResponse.totalCompanies,
+        totalApplications: statsResponse.totalApplications
+      });
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load jobs. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleJobClick = (jobId) => {
     navigate(`/job/${jobId}`);
