@@ -15,6 +15,10 @@ const JobDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [isApplying, setIsApplying] = useState(false);
+  const [job, setJob] = useState(null);
+  const [similarJobs, setSimilarJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
   const [applicationData, setApplicationData] = useState({
     name: '',
     email: '',
@@ -22,7 +26,32 @@ const JobDetail = () => {
     coverLetter: ''
   });
 
-  const job = jobs.find(j => j.id === id);
+  useEffect(() => {
+    fetchJobData();
+  }, [id]);
+
+  const fetchJobData = async () => {
+    try {
+      setLoading(true);
+      
+      // Fetch job details
+      const jobResponse = await jobsApi.getJob(id);
+      setJob(jobResponse.job);
+      
+      // Fetch similar jobs
+      const jobsResponse = await jobsApi.getJobs({ limit: 4 });
+      setSimilarJobs(jobsResponse.jobs.filter(j => j.id !== id).slice(0, 3));
+    } catch (error) {
+      console.error('Error fetching job:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load job details.",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (!job) {
     return (
