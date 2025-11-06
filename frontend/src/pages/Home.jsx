@@ -120,14 +120,30 @@ const Home = () => {
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto pt-12">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-gray-600 mt-1">{stat.label}</div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+                {stats.activeJobs}+
               </div>
-            ))}
+              <div className="text-sm text-gray-600 mt-1">Active Jobs</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+                {stats.totalCompanies}+
+              </div>
+              <div className="text-sm text-gray-600 mt-1">Companies</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+                {stats.totalApplications}+
+              </div>
+              <div className="text-sm text-gray-600 mt-1">Candidates</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+                90sec
+              </div>
+              <div className="text-sm text-gray-600 mt-1">Avg. Hire Time</div>
+            </div>
           </div>
         </div>
       </section>
