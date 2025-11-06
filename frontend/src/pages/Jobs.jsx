@@ -177,10 +177,11 @@ const Jobs = () => {
                 </div>
               </CardContent>
             </Card>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
-        {filteredJobs.length === 0 && (
+        {!loading && jobs.length === 0 && (
           <div className="text-center py-12">
             <p className="text-gray-500 text-lg">No jobs found matching your criteria.</p>
             <Button
