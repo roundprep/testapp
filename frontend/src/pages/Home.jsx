@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Search, MapPin, Briefcase, DollarSign, ArrowRight, Sparkles, Target, Zap, Video } from 'lucide-react';
-import { jobs, howItWorksSteps, features, stats } from '../mockData';
+import { howItWorksSteps, features } from '../mockData';
+import { jobsApi } from '../services/api';
+import { toast } from '../hooks/use-toast';
 
 const Home = () => {
   const navigate = useNavigate();
