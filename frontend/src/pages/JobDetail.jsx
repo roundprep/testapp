@@ -53,6 +53,14 @@ const JobDetail = () => {
     }
   };
 
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-gray-500">Loading job details...</p>
+      </div>
+    );
+  }
+
   if (!job) {
     return (
       <div className="min-h-screen flex items-center justify-center">
