@@ -71,18 +71,33 @@ const JobDetail = () => {
     });
   };
 
-  const handleSubmitApplication = (e) => {
+  const handleSubmitApplication = async (e) => {
     e.preventDefault();
     setIsApplying(true);
     
-    setTimeout(() => {
-      setIsApplying(false);
+    try {
+      await applicationsApi.submitApplication({
+        jobId: id,
+        ...applicationData
+      });
+      
       toast({
         title: "Application Submitted!",
         description: "Your application has been successfully submitted. We'll be in touch soon.",
       });
+      
       setApplicationData({ name: '', email: '', phone: '', coverLetter: '' });
-    }, 1500);
+      setDialogOpen(false);
+    } catch (error) {
+      console.error('Error submitting application:', error);
+      toast({
+        title: "Error",
+        description: "Failed to submit application. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsApplying(false);
+    }
   };
 
   return (
