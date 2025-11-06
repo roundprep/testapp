@@ -14,14 +14,35 @@ const Jobs = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [locationFilter, setLocationFilter] = useState('all');
   const [typeFilter, setTypeFilter] = useState('all');
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const filteredJobs = jobs.filter(job => {
-    const matchesSearch = job.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         job.company.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesLocation = locationFilter === 'all' || job.location === locationFilter;
-    const matchesType = typeFilter === 'all' || job.type === typeFilter;
-    return matchesSearch && matchesLocation && matchesType;
-  });
+  useEffect(() => {
+    fetchJobs();
+  }, [searchTerm, locationFilter, typeFilter]);
+
+  const fetchJobs = async () => {
+    try {
+      setLoading(true);
+      const params = {};
+      
+      if (searchTerm) params.search = searchTerm;
+      if (locationFilter && locationFilter !== 'all') params.location = locationFilter;
+      if (typeFilter && typeFilter !== 'all') params.type = typeFilter;
+      
+      const response = await jobsApi.getJobs(params);
+      setJobs(response.jobs || []);
+    } catch (error) {
+      console.error('Error fetching jobs:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load jobs. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleJobClick = (jobId) => {
     navigate(`/job/${jobId}`);
