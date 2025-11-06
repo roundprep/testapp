@@ -310,7 +310,7 @@ const JobDetail = () => {
                 <CardTitle className="text-lg">Similar Jobs</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                {jobs.slice(0, 3).filter(j => j.id !== id).map((similarJob) => (
+                {similarJobs.map((similarJob) => (
                   <div
                     key={similarJob.id}
                     className="p-3 border rounded-lg hover:border-green-300 cursor-pointer transition-colors"
