@@ -155,8 +155,13 @@ const Home = () => {
           <p className="text-gray-600 text-lg">Discover the best jobs from top companies</p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredJobs.map((job) => (
+        {loading ? (
+          <div className="text-center py-12">
+            <p className="text-gray-500">Loading jobs...</p>
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredJobs.map((job) => (
             <Card
               key={job.id}
               className="group hover:shadow-xl transition-all duration-300 cursor-pointer border-green-100 hover:border-green-300 overflow-hidden"
