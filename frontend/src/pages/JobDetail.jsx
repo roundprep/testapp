@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
@@ -8,7 +8,7 @@ import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Label } from '../components/ui/label';
 import { MapPin, DollarSign, Briefcase, Clock, Sparkles, CheckCircle2, ArrowLeft } from 'lucide-react';
-import { jobs } from '../mockData';
+import { jobsApi, applicationsApi } from '../services/api';
 import { toast } from '../hooks/use-toast';
 
 const JobDetail = () => {
