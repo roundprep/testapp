@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -6,7 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { Badge } from '../components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Search, MapPin, DollarSign, Sparkles, SlidersHorizontal } from 'lucide-react';
-import { jobs } from '../mockData';
+import { jobsApi } from '../services/api';
+import { toast } from '../hooks/use-toast';
 
 const Jobs = () => {
   const navigate = useNavigate();
