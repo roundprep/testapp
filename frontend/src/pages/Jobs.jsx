@@ -125,13 +125,18 @@ const Jobs = () => {
         {/* Results Count */}
         <div className="mb-6">
           <p className="text-gray-600">
-            Showing <span className="font-semibold text-green-600">{filteredJobs.length}</span> jobs
+            Showing <span className="font-semibold text-green-600">{jobs.length}</span> jobs
           </p>
         </div>
 
         {/* Jobs Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredJobs.map((job) => (
+        {loading ? (
+          <div className="text-center py-12">
+            <p className="text-gray-500">Loading jobs...</p>
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {jobs.map((job) => (
             <Card
               key={job.id}
               className="group hover:shadow-xl transition-all duration-300 cursor-pointer border-green-100 hover:border-green-300"
